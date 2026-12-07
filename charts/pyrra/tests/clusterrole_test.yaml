@@ -46,3 +46,31 @@ tests:
               - patch
               - update
               - watch
+
+  - it: should include events rule when leaderElection is enabled
+    asserts:
+      - contains:
+          path: rules
+          content:
+            apiGroups:
+              - ""
+            resources:
+              - events
+            verbs:
+              - create
+              - patch
+
+  - it: should not include events rule when leaderElection is disabled
+    set:
+      operator.leaderElection.enabled: false
+    asserts:
+      - notContains:
+          path: rules
+          content:
+            apiGroups:
+              - ""
+            resources:
+              - events
+            verbs:
+              - create
+              - patch
