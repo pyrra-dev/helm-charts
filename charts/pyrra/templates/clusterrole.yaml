@@ -57,6 +57,13 @@ rules:
   - patch
   - update
   - watch
+- apiGroups:
+  - ""
+  resources:
+  - events
+  verbs:
+  - create
+  - patch
 {{- end }}
 {{- if .Values.configMapMode.enabled }}
 - apiGroups:
